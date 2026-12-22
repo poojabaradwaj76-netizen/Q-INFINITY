@@ -25,7 +25,7 @@ export async function recordSimulation(uid, { qubits, shots, gates, results }) {
   writeLocalStore(db);
 }
 
-export async function saveMentorExchange(uid, { mode, question, answer, voiceScript = '' }) {
+export async function saveMentorExchange(uid, { mode, question, answer }) {
   if (isMysqlConnected()) {
     const user = await upsertUser({ uid });
     await query(
@@ -42,7 +42,6 @@ export async function saveMentorExchange(uid, { mode, question, answer, voiceScr
     mode,
     question,
     answer,
-    voiceScript: voiceScript || '',
     createdAt: new Date().toISOString()
   });
   db.mentorMessages[uid] = list.slice(-50);

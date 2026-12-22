@@ -47,12 +47,8 @@ Always give exact, clickable, step-by-step instructions:
 - **Experiment Extension**: one small tweak to try next (e.g., swap S for Z, change shots from 256 to 4096).`
 };
 
-const VALID_VOICES = new Set(['Kore', 'Puck', 'Charon', 'Fenrir', 'Zephyr']);
-
 let cachedAi = null;
 let cachedAiKey = null;
-let cachedAudioAi = null;
-let cachedAudioAiKey = null;
 
 function getAiClient(apiKey) {
   if (!cachedAi || cachedAiKey !== apiKey) {
@@ -65,57 +61,9 @@ function getAiClient(apiKey) {
   return cachedAi;
 }
 
-function getAudioAiClient(apiKey) {
-  if (!cachedAudioAi || cachedAudioAiKey !== apiKey) {
-    cachedAudioAi = new GoogleGenAI({
-      apiKey,
-      apiVersion: 'v1beta',
-      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
-    });
-    cachedAudioAiKey = apiKey;
-  }
-  return cachedAudioAi;
-}
-
 export function normalizeMentorMode(mode) {
   const m = String(mode || 'beginner').toLowerCase().trim();
   return VALID_MODES.has(m) ? m : 'beginner';
-}
-
-export function toSpokenEnglish(rawText) {
-  return String(rawText || '')
-    .replace(/```[\s\S]*?```/g, ' Check the diagram shown in the written notes. ')
-    .replace(/`([^`]+)`/g, '$1')
-    .replace(/\|Φ⁺⟩|\|Phi\+>/g, 'the Bell state phi plus')
-    .replace(/\|Φ⁻⟩|\|Phi->/g, 'the Bell state phi minus')
-    .replace(/\|Ψ⁺⟩|\|Psi\+>/g, 'the Bell state psi plus')
-    .replace(/\|Ψ⁻⟩|\|Psi->/g, 'the Bell state psi minus')
-    .replace(/\|00⟩/g, 'state zero zero')
-    .replace(/\|01⟩/g, 'state zero one')
-    .replace(/\|10⟩/g, 'state one zero')
-    .replace(/\|11⟩/g, 'state one one')
-    .replace(/\|0⟩/g, 'ket zero')
-    .replace(/\|1⟩/g, 'ket one')
-    .replace(/\|\+⟩/g, 'the plus state')
-    .replace(/\|−⟩|\|-⟩/g, 'the minus state')
-    .replace(/\|ψ⟩/g, 'psi')
-    .replace(/√2/g, 'square root of two')
-    .replace(/⊗/g, ' tensor product ')
-    .replace(/†/g, ' dagger ')
-    .replace(/→/g, ' becomes ')
-    .replace(/≈/g, ' is approximately ')
-    .replace(/≤/g, ' less than or equal to ')
-    .replace(/≥/g, ' greater than or equal to ')
-    .replace(/±/g, ' plus or minus ')
-    .replace(/π/g, 'pi')
-    .replace(/θ/g, 'theta')
-    .replace(/φ/g, 'phi')
-    .replace(/α/g, 'alpha')
-    .replace(/β/g, 'beta')
-    .replace(/[#*_>-]{1,}/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 1400);
 }
 
 function buildConversationInput(question, history) {
@@ -182,12 +130,7 @@ export async function generateMentorReply({ question, mode = 'beginner', history
 
   const systemInstruction = `${MODE_INSTRUCTIONS[safeMode]}
 
-Formatting rule: Write formulas inside "answer" using clean Unicode symbols (|0⟩, |1⟩, |+⟩, |−⟩, |Φ⁺⟩, √2, α, β, θ, φ, π, †, ⊗, →, ≈) instead of raw LaTeX dollar signs ($...$ or \\Phi).
-
-IMPORTANT — Dual Output (Written + Voice Explanation):
-Return a JSON object with exactly two fields:
-1. "answer": Your full formatted Markdown written explanation (headings, formulas, features, worked examples, ASCII diagrams).
-2. "voiceScript": A warm, conversational 70–120 word spoken explanation in very simple everyday English, as if a friendly teacher is explaining the topic out loud to a student. Do NOT read markdown bullets, code blocks, or raw symbols — say words like "ket zero", "square root of two", or "Bell state phi plus" naturally, and explain the idea clearly rather than reading the text verbatim.`;
+Formatting rule: Write formulas using clean Unicode symbols (|0⟩, |1⟩, |+⟩, |−⟩, |Φ⁺⟩, √2, α, β, θ, φ, π, †, ⊗, →, ≈) instead of raw LaTeX dollar signs ($...$ or \\Phi).`;
   const input = buildConversationInput(cleanQuestion, history);
 
   let lastError = null;
@@ -200,51 +143,16 @@ Return a JSON object with exactly two fields:
         generation_config: {
           thinking_level: safeMode === 'advanced' ? 'medium' : 'low'
         },
-        response_format: {
-          type: 'text',
-          mime_type: 'application/json',
-          schema: {
-            type: 'object',
-            properties: {
-              answer: {
-                type: 'string',
-                description: 'Full structured Markdown written explanation.'
-              },
-              voiceScript: {
-                type: 'string',
-                description: 'Warm, natural plain-English spoken explanation (70-120 words, no markdown or symbols).'
-              }
-            },
-            required: ['answer', 'voiceScript']
-          }
-        },
         store: false
       });
 
-      const rawOutput = (interaction?.output_text || '').trim();
-      if (!rawOutput) {
+      const answer = (interaction?.output_text || '').trim();
+      if (!answer) {
         throw new Error('Empty response received from Gemini Mentor.');
-      }
-
-      let answer = rawOutput;
-      let voiceScript = '';
-      try {
-        const parsed = JSON.parse(rawOutput);
-        if (parsed && typeof parsed.answer === 'string' && parsed.answer.trim()) {
-          answer = parsed.answer.trim();
-          voiceScript = typeof parsed.voiceScript === 'string' ? parsed.voiceScript.trim() : '';
-        }
-      } catch {
-        // If model returned raw markdown instead of JSON, keep it cleanly
-      }
-
-      if (!voiceScript) {
-        voiceScript = toSpokenEnglish(answer);
       }
 
       return {
         answer,
-        voiceScript,
         mode: safeMode,
         model: 'gemini-helium',
         source: 'gemini-quantum-mentor'
@@ -266,76 +174,4 @@ Return a JSON object with exactly two fields:
   const wrapped = new Error(formatted.message);
   wrapped.status = formatted.status;
   throw wrapped;
-}
-
-export async function generateMentorVoice({ text, voice = 'Kore', mode = 'beginner' }) {
-  const spoken = toSpokenEnglish(text);
-  if (!spoken) {
-    const err = new Error('No explanation text available to speak.');
-    err.status = 400;
-    throw err;
-  }
-
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY' || apiKey.trim().length < 10) {
-    const err = new Error('Voice tutor is not configured with a GEMINI_API_KEY yet. Please add it in Settings > Secrets.');
-    err.status = 503;
-    throw err;
-  }
-
-  const safeVoice = VALID_VOICES.has(voice) ? voice : 'Kore';
-  const styleHint =
-    mode === 'exam'
-      ? 'Calm, encouraging teacher helping a student memorize key exam ideas clearly'
-      : mode === 'lab'
-        ? 'Clear, friendly lab coach guiding a student step by step'
-        : 'Warm, patient quantum physics tutor explaining simply in natural conversational English';
-
-  const audioAi = getAudioAiClient(apiKey);
-
-  try {
-    const interaction = await audioAi.interactions.create({
-      model: 'gemini-3.8-flash-lite-tts',
-      input: [
-        {
-          type: 'text',
-          text: spoken,
-          annotations: [
-            {
-              type: 'speech_metadata',
-              style: styleHint
-            }
-          ]
-        }
-      ],
-      response_format: { type: 'audio' },
-      generation_config: {
-        speech_config: [
-          {
-            language: 'en-US',
-            voice: safeVoice
-          }
-        ]
-      },
-      store: false
-    });
-
-    const audio = interaction?.output_audio;
-    if (!audio?.data) {
-      throw new Error('No audio returned from voice synthesis service.');
-    }
-
-    return {
-      audioBase64: audio.data,
-      mimeType: audio.mime_type || 'audio/wav',
-      voice: safeVoice,
-      voiceScript: spoken,
-      model: 'gemini-3.8-flash-lite-tts'
-    };
-  } catch (err) {
-    const formatted = formatUpstreamError(err);
-    const wrapped = new Error(formatted.message);
-    wrapped.status = formatted.status;
-    throw wrapped;
-  }
 }

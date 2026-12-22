@@ -533,22 +533,9 @@ html[data-theme="light"] .m-pre {
 html[data-theme="light"] .mentor-action-btn,
 html[data-theme="light"] .mentor-chip,
 html[data-theme="light"] .mode-option,
-html[data-theme="light"] .mentor-history-item,
-html[data-theme="light"] .mentor-autospeak-toggle,
-html[data-theme="light"] .mentor-voice-select {
+html[data-theme="light"] .mentor-history-item {
   background: #f1f6fd;
   border-color: rgba(15, 35, 72, 0.12);
-  color: var(--text-secondary);
-}
-
-html[data-theme="light"] .mentor-voice-bar {
-  background: #edf4ff;
-  border-color: rgba(29, 78, 216, 0.24);
-}
-
-html[data-theme="light"] .mentor-voice-transcript {
-  background: #ffffff;
-  border-color: rgba(29, 78, 216, 0.22);
   color: var(--text-secondary);
 }
 

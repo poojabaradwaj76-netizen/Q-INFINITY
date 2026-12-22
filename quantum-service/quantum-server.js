@@ -5,7 +5,7 @@ import express from 'express';
 import cors from 'cors';
 import { simulateCircuit } from './simulator/stateVector.js';
 import { GATE_CATALOG } from './simulator/gates.js';
-import { generateMentorReply, generateMentorVoice, normalizeMentorMode } from './algorithms/mentorEngine.js';
+import { generateMentorReply, normalizeMentorMode } from './algorithms/mentorEngine.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
@@ -44,24 +44,6 @@ export function createQuantumApp() {
     } catch (err) {
       const status = Number(err?.status) || 502;
       res.status(status).json({ error: err?.message || 'AI Mentor error.' });
-    }
-  });
-
-  app.post('/mentor/speak', async (req, res) => {
-    try {
-      const { text, voice, mode } = req.body || {};
-      if (!text || !String(text).trim()) {
-        return res.status(400).json({ error: 'Text is required for voice explanation.' });
-      }
-      const result = await generateMentorVoice({
-        text: String(text).trim(),
-        voice: String(voice || 'Kore'),
-        mode: normalizeMentorMode(mode)
-      });
-      res.json(result);
-    } catch (err) {
-      const status = Number(err?.status) || 502;
-      res.status(status).json({ error: err?.message || 'Voice tutor error.' });
     }
   });
 
