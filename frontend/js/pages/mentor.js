@@ -306,7 +306,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     } finally {
       isThinking = false;
       sendBtn.disabled = false;
-      if (statusPillEl) statusPillEl.textContent = 'AI MENTOR READY';
+      if (statusPillEl) statusPillEl.textContent = 'NO API KEY NEEDED';
       render();
     }
   }
