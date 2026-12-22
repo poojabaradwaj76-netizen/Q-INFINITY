@@ -1,0 +1,245 @@
+.level-switcher {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.level-pills {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.level-pill {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 28, 58, 0.72);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--ease-ui);
+}
+
+.level-pill:hover {
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+.level-pill.active {
+  background: var(--btn-ice-bg);
+  color: var(--btn-ice-text);
+  border-color: var(--btn-ice-bg);
+}
+
+.quiz-card {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px;
+}
+
+.quiz-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.quiz-topic-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.quiz-hint-box {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(16, 40, 82, 0.55);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  font-size: 12.5px;
+  color: var(--accent-bright);
+  line-height: 1.5;
+}
+
+.quiz-question-text {
+  font-size: 19px;
+  font-weight: 600;
+  margin-top: 12px;
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(7, 19, 41, 0.78);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  font-size: 13.5px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--ease-ui);
+}
+
+.quiz-option-btn:hover:not(:disabled) {
+  border-color: var(--border-active);
+  background: rgba(18, 44, 90, 0.72);
+}
+
+.quiz-option-btn.correct {
+  border-color: var(--status-success);
+  background: var(--status-success-bg);
+}
+
+.quiz-option-btn.wrong {
+  border-color: var(--status-danger);
+  background: var(--status-danger-bg);
+}
+
+.option-letter {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.quiz-feedback {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: rgba(16, 40, 82, 0.65);
+  border: 1px solid var(--border-medium);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.quiz-feedback-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.quiz-feedback-body {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.quiz-result-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.quiz-result-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.quiz-footer-note {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+/* Hands-On Circuit Practice Drills */
+.practice-drills-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.practice-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.practice-drills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.drill-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+}
+
+.drill-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.drill-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.drill-task {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.drill-expect {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-bright);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(6, 17, 37, 0.78);
+  border: 1px solid var(--border-subtle);
+}
+
+.drill-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 960px) {
+  .practice-drills-grid {
+    grid-template-columns: 1fr;
+  }
+}

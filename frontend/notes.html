@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-INFINITY — My Notes</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/notes.css" />
+</head>
+<body data-page="notes" data-breadcrumb="My Notes">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-container">
+          <section class="page-header page-header-split">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span>YOUR PERSONAL FIELD NOTES</div>
+              <h1 class="page-title">Catch the good ideas.</h1>
+              <p class="page-subtitle">Write, organize, and revisit your own quantum study notes with optional source links—synced safely to your space.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="./pdf-notes.html" class="btn btn-secondary btn-sm">Module PDFs →</a>
+              <a href="./resources.html" class="btn btn-ghost btn-sm">Resource Links →</a>
+              <a href="./playlists.html" class="btn btn-ghost btn-sm">Video Playlists →</a>
+            </div>
+          </section>
+
+          <section class="notes-workspace">
+            <div class="card notes-editor-card">
+              <div class="notes-card-head">
+                <div>
+                  <div class="micro-label">NEW NOTE</div>
+                  <h2 id="note-form-heading" class="section-heading">What clicked today?</h2>
+                </div>
+                <span class="pill-badge">PRIVATE</span>
+              </div>
+
+              <form id="note-form" class="note-form">
+                <input type="hidden" id="note-edit-id" value="" />
+
+                <div class="form-field">
+                  <label for="note-title" class="micro-label">NOTE TITLE</label>
+                  <input id="note-title" type="text" class="input-control" placeholder="Give this thought a name" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="note-topic" class="micro-label">TOPIC</label>
+                  <select id="note-topic" class="input-control">
+                    <option value="Foundations">Foundations</option>
+                    <option value="Quantum states">Quantum states</option>
+                    <option value="Operations">Operations</option>
+                    <option value="Algorithms">Algorithms</option>
+                    <option value="Applications">Applications</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="note-source-url" class="micro-label">SOURCE LINK (OPTIONAL)</label>
+                  <input id="note-source-url" type="url" class="input-control" placeholder="https://quantum.cloud.ibm.com/..." />
+                </div>
+
+                <div class="form-field">
+                  <label for="note-body" class="micro-label">YOUR NOTE</label>
+                  <textarea id="note-body" rows="5" class="input-control textarea-control" placeholder="Capture an explanation, question, or connection..." required></textarea>
+                </div>
+
+                <div class="note-form-footer">
+                  <button id="cancel-edit-btn" type="button" class="btn btn-ghost hidden">Cancel edit</button>
+                  <button id="save-note-btn" type="submit" class="btn btn-primary-pill">Save note ✓</button>
+                </div>
+                <p id="notes-sync-status" class="helper-caption">Saved locally and synced with backend database.</p>
+              </form>
+            </div>
+
+            <div class="card notes-library-card">
+              <div class="notes-library-head">
+                <div>
+                  <div class="micro-label">YOUR LIBRARY</div>
+                  <div id="notes-count-label" class="notes-count-title">0 notes</div>
+                </div>
+                <div class="search-box">
+                  <input id="notes-search" type="search" class="input-control input-search" placeholder="Search notes" aria-label="Search notes" />
+                </div>
+              </div>
+
+              <div id="notes-filter-pills" class="filter-pills">
+                <button type="button" class="filter-pill active" data-topic="all">All topics</button>
+              </div>
+
+              <div id="notes-list" class="notes-list"></div>
+            </div>
+          </section>
+
+          <section class="card notes-resource-callout">
+            <div>
+              <div class="micro-label">DEDICATED STUDY SECTIONS</div>
+              <div class="notes-callout-title">Looking for module PDFs, official links, or YouTube playlists?</div>
+              <p class="helper-caption">Each lives in its own section: Module PDFs (22QI101–22QI501), Resource Links, and Video Playlists.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="./pdf-notes.html" class="btn btn-primary-pill btn-sm">Module PDFs →</a>
+              <a href="./resources.html" class="btn btn-secondary btn-sm">Resource Links →</a>
+              <a href="./playlists.html" class="btn btn-ghost btn-sm">Video Playlists →</a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="auth-modal-root"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/topbar.js"></script>
+  <script src="./js/components/auth-modal.js"></script>
+  <script src="./js/pages/notes.js"></script>
+</body>
+</html>

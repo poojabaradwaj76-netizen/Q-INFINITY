@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-INFINITY — Profile</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/account.css" />
+</head>
+<body data-page="profile" data-breadcrumb="Profile">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-container">
+          <section class="page-header">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>YOUR LEARNING IDENTITY</div>
+            <h1 class="page-title">A little space for you.</h1>
+            <p class="page-subtitle">Your learning profile lives here; course activity syncs with your space.</p>
+          </section>
+
+          <section class="profile-grid">
+            <div class="card profile-summary-card">
+              <div id="profile-avatar-large" class="profile-avatar-large">Q</div>
+              <span id="profile-mode-pill" class="pill-badge">LOCAL PROFILE</span>
+              <h2 id="profile-display-name" class="profile-name">Curious learner</h2>
+              <p id="profile-role-text" class="profile-role">Quantum explorer</p>
+
+              <div class="profile-mini-stats">
+                <div>
+                  <div id="profile-lessons-count" class="mini-stat-val">1</div>
+                  <div class="micro-label">LESSONS</div>
+                </div>
+                <div>
+                  <div class="mini-stat-val">∞</div>
+                  <div class="micro-label">CURIOSITY</div>
+                </div>
+              </div>
+
+              <a href="./settings.html" class="btn btn-secondary btn-pill-sm">
+                Profile settings <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="card profile-details-card">
+              <div class="micro-label">ABOUT THIS SPACE</div>
+              <h2 class="section-heading">Your learning identity</h2>
+              <p id="profile-space-desc" class="section-desc">
+                Your learning profile is local. Create an account when you want a secure sign-in.
+              </p>
+
+              <div class="detail-rows">
+                <div class="detail-row">
+                  <span class="detail-label">Display name</span>
+                  <span id="detail-display-name" class="detail-value">Curious learner</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Learning level</span>
+                  <span id="detail-learning-level" class="detail-value">Beginner explorer</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Data location</span>
+                  <span id="detail-data-location" class="detail-value">Browser learning data</span>
+                </div>
+              </div>
+
+              <div class="profile-footer-links">
+                <button id="profile-auth-trigger" type="button" class="inline-link-btn">
+                  Create a secure account →
+                </button>
+                <a href="./progress.html" class="inline-link">See your progress →</a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="auth-modal-root"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/topbar.js"></script>
+  <script src="./js/components/auth-modal.js"></script>
+  <script src="./js/pages/profile.js"></script>
+</body>
+</html>

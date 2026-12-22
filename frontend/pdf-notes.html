@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-INFINITY — Module PDFs</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/resources.css" />
+</head>
+<body data-page="pdf-notes" data-breadcrumb="Module PDFs">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-container">
+          <section class="page-header page-header-split">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span>DOWNLOADABLE PDF STUDY NOTES</div>
+              <h1 class="page-title">Module PDFs.</h1>
+              <p class="page-subtitle">Structured module-wise PDF notes (22QI101–22QI501) with formulas, circuit diagrams, exam questions, and source links—kept separate from your personal My Notes.</p>
+            </div>
+            <div class="resources-header-actions">
+              <a href="./resources.html" class="btn btn-secondary btn-sm">Resource Links →</a>
+              <a href="./playlists.html" class="btn btn-ghost btn-sm">Video Playlists →</a>
+            </div>
+          </section>
+
+          <div class="resources-filter-bar">
+            <span class="micro-label">FILTER BY LEVEL</span>
+            <div class="filter-pills" id="pdf-level-filters">
+              <button type="button" class="filter-pill active" data-filter="all">All levels</button>
+              <button type="button" class="filter-pill" data-filter="beginner">Beginner</button>
+              <button type="button" class="filter-pill" data-filter="moderate">Moderate</button>
+              <button type="button" class="filter-pill" data-filter="advanced">Advanced</button>
+            </div>
+          </div>
+
+          <section class="resources-section" aria-label="Module-Wise PDF Study Notes">
+            <div class="resources-section-head">
+              <div>
+                <div class="micro-label">MODULE-WISE STUDY MATERIAL</div>
+                <h2 class="section-heading">Downloadable Module PDF Notes</h2>
+                <p class="section-desc">Preview any module right here or download the formatted PDF for offline exam revision.</p>
+              </div>
+              <span id="pdf-count-badge" class="pill-badge">5 PDF MODULES</span>
+            </div>
+            <div id="module-notes-grid" class="module-notes-grid"></div>
+          </section>
+
+          <section class="card resources-video-callout">
+            <div>
+              <div class="micro-label">SEPARATE SECTIONS</div>
+              <h3 class="source-card-title">Need reference websites or YouTube video lectures?</h3>
+              <p class="source-card-desc">Open official textbooks in Resource Links, watch full courses in Video Playlists, or save your own study notes in My Notes.</p>
+            </div>
+            <div class="resources-header-actions">
+              <a href="./resources.html" class="btn btn-secondary btn-sm">Resource Links →</a>
+              <a href="./playlists.html" class="btn btn-primary-pill btn-sm">Video Playlists →</a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Module Note Preview Modal -->
+  <div id="note-preview-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="modal-card note-preview-card">
+      <div class="modal-header">
+        <div>
+          <div id="preview-modal-code" class="micro-label">22QI101 · MODULE 1</div>
+          <h2 id="preview-modal-title" class="section-heading">Module Title</h2>
+        </div>
+        <button id="preview-modal-close" type="button" class="modal-close" aria-label="Close preview">✕</button>
+      </div>
+      <div id="preview-modal-body" class="note-preview-body"></div>
+      <div class="note-preview-footer">
+        <button id="preview-modal-close-btn" type="button" class="btn btn-ghost btn-sm">Close</button>
+        <a id="preview-modal-pdf-link" href="#" class="btn btn-primary-pill btn-sm" download>Download PDF ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="auth-modal-root"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/topbar.js"></script>
+  <script src="./js/components/auth-modal.js"></script>
+  <script src="./js/pages/pdf-notes.js"></script>
+</body>
+</html>

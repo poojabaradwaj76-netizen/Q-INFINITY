@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-INFINITY — Resource Links</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/resources.css" />
+</head>
+<body data-page="resources" data-breadcrumb="Resource Links">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-container">
+          <section class="page-header page-header-split">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span>OFFICIAL REFERENCES · TEXTBOOKS · KATAS</div>
+              <h1 class="page-title">Resource Links.</h1>
+              <p class="page-subtitle">Trusted open-access quantum textbooks, interactive portals, and university lecture notes—kept separate from Module PDFs, Video Playlists, and My Notes.</p>
+            </div>
+            <div class="resources-header-actions">
+              <a href="./pdf-notes.html" class="btn btn-primary-pill btn-sm">Module PDFs →</a>
+              <a href="./playlists.html" class="btn btn-secondary btn-sm">Video Playlists →</a>
+            </div>
+          </section>
+
+          <div class="resources-filter-bar">
+            <span class="micro-label">FILTER BY LEVEL</span>
+            <div class="filter-pills" id="resource-level-filters">
+              <button type="button" class="filter-pill active" data-filter="all">All levels</button>
+              <button type="button" class="filter-pill" data-filter="beginner">Beginner</button>
+              <button type="button" class="filter-pill" data-filter="moderate">Moderate</button>
+              <button type="button" class="filter-pill" data-filter="advanced">Advanced</button>
+            </div>
+          </div>
+
+          <section class="resources-section" aria-label="Official Resource Links">
+            <div class="resources-section-head">
+              <div>
+                <div class="micro-label">REFERENCE WEBSITES</div>
+                <h2 class="section-heading">Official Source Links &amp; Textbooks</h2>
+                <p class="section-desc">Curated portals from IBM Quantum, Qiskit, Microsoft Quantum Katas, Quantum Country, PennyLane, and MIT OpenCourseWare.</p>
+              </div>
+              <span id="links-count-badge" class="pill-badge">6 RESOURCE LINKS</span>
+            </div>
+            <div id="sources-grid" class="sources-grid"></div>
+          </section>
+
+          <section class="card resources-video-callout">
+            <div>
+              <div class="micro-label">SEPARATE STUDY SECTIONS</div>
+              <h3 class="source-card-title">Looking for downloadable PDFs or YouTube playlists?</h3>
+              <p class="source-card-desc">Download module-wise PDF notes in Module PDFs, watch full lecture series in Video Playlists, or write personal notes in My Notes.</p>
+            </div>
+            <div class="resources-header-actions">
+              <a href="./pdf-notes.html" class="btn btn-primary-pill btn-sm">Module PDFs →</a>
+              <a href="./playlists.html" class="btn btn-secondary btn-sm">Video Playlists →</a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="auth-modal-root"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/topbar.js"></script>
+  <script src="./js/components/auth-modal.js"></script>
+  <script src="./js/pages/resources.js"></script>
+</body>
+</html>

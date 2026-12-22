@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-INFINITY — Achievements</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/progress.css" />
+</head>
+<body data-page="achievements" data-breadcrumb="Achievements">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-container">
+          <section class="page-header">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>YOUR LEARNING MILESTONES</div>
+            <h1 class="page-title">Small steps, real progress.</h1>
+            <p class="page-subtitle">Achievements unlock only from saved student activity.</p>
+          </section>
+
+          <section id="achievements-grid" class="achievements-grid"></section>
+
+          <section id="certificate-card" class="card certificate-card">
+            <div class="icon-box" aria-hidden="true">🏅</div>
+            <div class="certificate-info">
+              <h2 class="section-heading">Course certificate</h2>
+              <p id="certificate-status-text" class="section-desc">
+                1 of 10 lessons complete. Finish the course to unlock the completion certificate.
+              </p>
+            </div>
+            <button id="download-certificate-btn" type="button" class="btn btn-primary-pill hidden">
+              View Certificate →
+            </button>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="auth-modal-root"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/topbar.js"></script>
+  <script src="./js/components/auth-modal.js"></script>
+  <script src="./js/pages/achievements.js"></script>
+</body>
+</html>

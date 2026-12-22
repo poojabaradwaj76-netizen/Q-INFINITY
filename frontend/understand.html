@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-INFINITY — Understand</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/understand.css" />
+</head>
+<body data-page="understand" data-breadcrumb="Understand">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-container">
+          <section class="page-header page-header-split">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span>CONCEPT TRANSLATOR · DEEP STUDY</div>
+              <h1 class="page-title">Make the complex click.</h1>
+              <p class="page-subtitle">Every topic broken down with simple intuition, detailed explanations, exact formulas, features, worked examples, real-world analogies, and step-by-step Lab guides.</p>
+            </div>
+            <div class="understand-header-actions">
+              <a id="understand-lab-btn" href="./lab.html" class="btn btn-secondary btn-sm">Try in Quantum Lab →</a>
+              <a id="understand-mentor-btn" href="./mentor.html" class="btn btn-primary-pill btn-sm">Ask AI Mentor →</a>
+            </div>
+          </section>
+
+          <section class="understand-layout">
+            <div class="card understand-picker-card">
+              <div class="micro-label">CHOOSE A CONCEPT</div>
+              <nav id="understand-concept-list" class="understand-list" aria-label="Concept list"></nav>
+            </div>
+
+            <div class="card understand-content-card">
+              <div class="understand-card-top">
+                <span class="pill-badge">STRUCTURED EXPLANATION</span>
+                <span class="sparkle-icon" aria-hidden="true">✦</span>
+              </div>
+
+              <div class="understand-title-block">
+                <h2 id="understand-title" class="understand-concept-title">Superposition</h2>
+                <p id="understand-subtitle" class="understand-concept-subtitle"></p>
+              </div>
+
+              <div id="understand-lens-tabs" class="lens-tabs" role="tablist">
+                <button type="button" class="lens-tab active" data-lens="simple" role="tab">Simple</button>
+                <button type="button" class="lens-tab" data-lens="detailed" role="tab">Detailed &amp; Formulas</button>
+                <button type="button" class="lens-tab" data-lens="analogy" role="tab">Analogy</button>
+                <button type="button" class="lens-tab" data-lens="stepByStep" role="tab">Step by step</button>
+                <button type="button" class="lens-tab" data-lens="examples" role="tab">Exam questions</button>
+                <button type="button" class="lens-tab" data-lens="resources" role="tab">PDF &amp; Links</button>
+              </div>
+
+              <div class="understand-body-panel">
+                <div id="understand-lens-heading" class="micro-label">THE SHORT VERSION</div>
+                <div id="understand-lens-content" class="understand-lens-content"></div>
+              </div>
+
+              <div class="understand-action-bar">
+                <a id="understand-footer-lab-link" href="./lab.html" class="btn btn-secondary btn-sm">Open circuit in Quantum Lab →</a>
+                <a id="understand-footer-mentor-link" href="./mentor.html" class="btn btn-ghost btn-sm">Practice this with AI Mentor →</a>
+              </div>
+
+              <div class="understand-footer-note">
+                <span aria-hidden="true">🔒</span>
+                <span>Curated curriculum content · Formulas, features, worked examples &amp; analogies synced with Q-INFINITY backend</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="auth-modal-root"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/topbar.js"></script>
+  <script src="./js/components/auth-modal.js"></script>
+  <script src="./js/pages/understand.js"></script>
+</body>
+</html>

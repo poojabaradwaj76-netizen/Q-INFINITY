@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-INFINITY — AI Quantum Mentor</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/mentor.css" />
+</head>
+<body data-page="mentor" data-breadcrumb="AI Quantum Mentor">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-container">
+          <section class="page-header page-header-split">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span>VOICE + WRITTEN TUTOR · NOTES · EXAM PREP · LAB COACH</div>
+              <h1 class="page-title">Curiosity is a great start.</h1>
+              <p class="page-subtitle">Get both a clear written explanation and a natural spoken voice walkthrough for every topic, note, exam answer, or Quantum Lab step.</p>
+            </div>
+            <span id="mentor-gateway-pill" class="pill-badge">AI MENTOR READY</span>
+          </section>
+
+          <section class="mentor-layout">
+            <div class="card mentor-chat-card">
+              <div class="mentor-chat-header">
+                <div class="mentor-identity">
+                  <div class="icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <circle cx="12" cy="12" r="8" />
+                      <path d="M12 8v4l3 2" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="mentor-name">AI Quantum Mentor</div>
+                    <div id="mentor-active-mode-label" class="micro-label">MODE: BEGINNER · WRITTEN + VOICE</div>
+                  </div>
+                </div>
+                <div class="mentor-voice-settings">
+                  <select id="mentor-voice-select" class="mentor-voice-select" aria-label="Mentor voice">
+                    <option value="Kore">Voice: Kore</option>
+                    <option value="Puck">Voice: Puck</option>
+                    <option value="Zephyr">Voice: Zephyr</option>
+                    <option value="Charon">Voice: Charon</option>
+                    <option value="browser">Voice: Browser (Offline)</option>
+                  </select>
+                  <label class="mentor-autospeak-toggle" title="Automatically play spoken explanation after each new answer">
+                    <input id="mentor-autospeak" type="checkbox" checked />
+                    <span>Auto-voice</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="mentor-thread-meta">
+                <span class="micro-label">YOUR STUDY THREAD · WRITTEN &amp; VOICE</span>
+                <button id="clear-mentor-btn" type="button" class="btn-link-subtle">Clear thread</button>
+              </div>
+
+              <div id="mentor-messages" class="mentor-messages" aria-live="polite"></div>
+
+              <div id="mentor-quick-prompts" class="mentor-quick-prompts" aria-label="Quick study prompts">
+                <button type="button" class="mentor-chip" data-mode="beginner" data-prompt="Explain superposition with an everyday analogy, simple formula, and one example.">Superposition + analogy</button>
+                <button type="button" class="mentor-chip" data-mode="notes" data-prompt="Write clean, structured revision notes on Quantum Entanglement and Bell states with formulas and circuit diagram.">Notes: Entanglement</button>
+                <button type="button" class="mentor-chip" data-mode="exam" data-prompt="Prepare me for my exam on the Bloch sphere: 2-mark, 5-mark structured answer, common mistakes, and memory trick.">Exam Prep: Bloch Sphere</button>
+                <button type="button" class="mentor-chip" data-mode="lab" data-prompt="Guide me step-by-step to build and test a 2-qubit Bell state (|Φ⁺⟩) in Quantum Lab.">Lab Guide: Bell State</button>
+                <button type="button" class="mentor-chip" data-mode="advanced" data-prompt="Give a detailed explanation of H, X, Z, S, T gates with matrices, unitarity formula, and a worked example proving H·Z·H = X.">Detailed: Quantum Gates</button>
+              </div>
+
+              <form id="mentor-form" class="mentor-input-form">
+                <input id="mentor-input" type="text" class="input-control" placeholder="Ask about a topic, request notes, exam prep, or step-by-step lab help..." required />
+                <button id="mentor-send-btn" type="submit" class="btn btn-icon-primary" aria-label="Send question">
+                  ➤
+                </button>
+              </form>
+
+              <div class="mentor-footer-note">
+                <span aria-hidden="true">🔊</span>
+                <span>Every answer includes a written guide and a spoken explanation — click “Listen” on any reply or keep Auto-voice on.</span>
+              </div>
+            </div>
+
+            <aside class="mentor-side-col">
+              <div class="card mentor-mode-card">
+                <div class="micro-label">STUDY MODE</div>
+                <h2 class="section-heading">How should I help?</h2>
+
+                <label class="mode-option">
+                  <input type="radio" name="mentor-mode" value="beginner" checked />
+                  <div class="mode-option-body">
+                    <span class="mode-option-title">Beginner / Simple</span>
+                    <span class="mode-option-desc">Plain English, vivid analogies &amp; gentle steps</span>
+                  </div>
+                </label>
+
+                <label class="mode-option">
+                  <input type="radio" name="mentor-mode" value="advanced" />
+                  <div class="mode-option-body">
+                    <span class="mode-option-title">Detailed &amp; Formulas</span>
+                    <span class="mode-option-desc">Explanations, matrices, features &amp; worked math</span>
+                  </div>
+                </label>
+
+                <label class="mode-option">
+                  <input type="radio" name="mentor-mode" value="notes" />
+                  <div class="mode-option-body">
+                    <span class="mode-option-title">Study Notes</span>
+                    <span class="mode-option-desc">Structured crisp revision notes ready to save</span>
+                  </div>
+                </label>
+
+                <label class="mode-option">
+                  <input type="radio" name="mentor-mode" value="exam" />
+                  <div class="mode-option-body">
+                    <span class="mode-option-title">Exam Prep</span>
+                    <span class="mode-option-desc">2/5/10-mark answers, questions &amp; memory tricks</span>
+                  </div>
+                </label>
+
+                <label class="mode-option">
+                  <input type="radio" name="mentor-mode" value="lab" />
+                  <div class="mode-option-body">
+                    <span class="mode-option-title">Lab Coach</span>
+                    <span class="mode-option-desc">Step-by-step gate clicks &amp; state evolution</span>
+                  </div>
+                </label>
+              </div>
+
+              <div class="card mentor-history-card">
+                <div class="mentor-history-head">
+                  <span class="micro-label">RECENT QUESTIONS</span>
+                  <span id="mentor-history-count" class="micro-label">0</span>
+                </div>
+                <ul id="mentor-history-list" class="mentor-history-list"></ul>
+              </div>
+
+              <div class="card mentor-info-card">
+                <span aria-hidden="true">💡</span>
+                <div>
+                  <div class="mentor-info-title">Connected to your notes &amp; lab</div>
+                  <p class="mentor-info-desc">Save mentor notes straight to <a href="./notes.html" class="inline-link">My Notes</a> or test guided circuits in <a href="./lab.html" class="inline-link">Quantum Lab</a>.</p>
+                </div>
+              </div>
+            </aside>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="auth-modal-root"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/topbar.js"></script>
+  <script src="./js/components/auth-modal.js"></script>
+  <script src="./js/pages/mentor.js"></script>
+</body>
+</html>

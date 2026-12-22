@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-INFINITY — Home</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/home.css" />
+</head>
+<body data-page="home" data-breadcrumb="Home">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-container">
+          <section class="home-hero">
+            <div class="home-hero-text">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>THE QUANTUM UNIVERSE</div>
+              <h1 class="page-title">Everything is connected.</h1>
+              <p class="page-subtitle">Your path into quantum computing starts here.</p>
+            </div>
+            <div class="home-hero-actions">
+              <a id="home-continue-btn" href="./learn.html" class="btn btn-primary-pill">
+                Continue learning <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="recommended-card-wrap">
+            <a id="recommended-next-link" href="./lesson.html?slug=qubits" class="card recommended-card card-interactive">
+              <div class="recommended-content">
+                <div class="micro-label">RECOMMENDED NEXT</div>
+                <h2 id="recommended-title" class="recommended-title">Qubits</h2>
+                <p id="recommended-desc" class="recommended-desc">
+                  The quantum bit is the basic unit of quantum information.
+                </p>
+              </div>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </a>
+          </section>
+
+          <section class="card universe-card" aria-label="Learning universe map">
+            <div class="universe-header">
+              <span class="micro-label">FIELD 01</span>
+              <span class="micro-label">LEARNING UNIVERSE</span>
+            </div>
+
+            <div class="universe-map" id="universe-map">
+              <svg class="universe-orbits" viewBox="0 0 960 380" preserveAspectRatio="none" aria-hidden="true">
+                <ellipse cx="480" cy="190" rx="340" ry="118" transform="rotate(-11 480 190)" />
+                <ellipse cx="480" cy="190" rx="340" ry="118" transform="rotate(11 480 190)" />
+              </svg>
+
+              <div class="universe-col universe-col-left">
+                <a href="./lesson.html?slug=introduction" class="orbit-node" data-lesson-slug="introduction">
+                  <span class="orbit-index">01</span>
+                  <div class="orbit-meta">
+                    <span class="orbit-title">Quantum Computing</span>
+                    <span class="orbit-category">Foundations</span>
+                  </div>
+                  <span class="orbit-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a href="./lesson.html?slug=classical-vs-quantum" class="orbit-node orbit-node-offset" data-lesson-slug="classical-vs-quantum">
+                  <span class="orbit-index">02</span>
+                  <div class="orbit-meta">
+                    <span class="orbit-title">Classical vs Quantum Computing</span>
+                    <span class="orbit-category">Foundations</span>
+                  </div>
+                  <span class="orbit-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a href="./lesson.html?slug=qubits" class="orbit-node" data-lesson-slug="qubits">
+                  <span class="orbit-index">03</span>
+                  <div class="orbit-meta">
+                    <span class="orbit-title">Qubits</span>
+                    <span class="orbit-category">Quantum states</span>
+                  </div>
+                  <span class="orbit-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+
+              <div class="universe-center">
+                <div class="universe-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 96 48" class="infinity-logo">
+                    <path d="M27 11c-8.3 0-15 5.8-15 13s6.7 13 15 13c9.5 0 15.2-8.2 21-13 5.8-4.8 11.5-13 21-13 8.3 0 15 5.8 15 13s-6.7 13-15 13c-9.5 0-15.2-8.2-21-13-5.8-4.8-11.5-13-21-13z"
+                      fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="emblem-q">Q</span>
+                </div>
+                <span class="emblem-caption">POSSIBILITY, INFINITE</span>
+              </div>
+
+              <div class="universe-col universe-col-right">
+                <a href="./lesson.html?slug=superposition" class="orbit-node" data-lesson-slug="superposition">
+                  <span class="orbit-index">04</span>
+                  <div class="orbit-meta">
+                    <span class="orbit-title">Superposition</span>
+                    <span class="orbit-category">Quantum states</span>
+                  </div>
+                  <span class="orbit-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a href="./lesson.html?slug=entanglement" class="orbit-node orbit-node-offset" data-lesson-slug="entanglement">
+                  <span class="orbit-index">05</span>
+                  <div class="orbit-meta">
+                    <span class="orbit-title">Entanglement</span>
+                    <span class="orbit-category">Quantum states</span>
+                  </div>
+                  <span class="orbit-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a href="./lesson.html?slug=measurement" class="orbit-node" data-lesson-slug="measurement">
+                  <span class="orbit-index">06</span>
+                  <div class="orbit-meta">
+                    <span class="orbit-title">Quantum Measurement</span>
+                    <span class="orbit-category">Quantum states</span>
+                  </div>
+                  <span class="orbit-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="universe-footer">
+              <span class="micro-label"><span class="eyebrow-dot"></span>10 WORLDS TO DISCOVER</span>
+              <span id="home-completed-count" class="micro-label">1 LESSONS COMPLETED</span>
+            </div>
+          </section>
+
+          <section class="home-actions-grid" aria-label="Quick tools">
+            <a href="./explore.html" class="card action-tile card-interactive">
+              <div class="action-tile-top">
+                <div class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <rect x="4" y="4" width="6" height="6" rx="1.5" />
+                    <rect x="14" y="4" width="6" height="6" rx="1.5" />
+                    <rect x="4" y="14" width="6" height="6" rx="1.5" />
+                    <rect x="14" y="14" width="6" height="6" rx="1.5" />
+                  </svg>
+                </div>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+              <div class="micro-label">VISUAL EXPLORATION</div>
+              <h3 class="action-tile-title">Explore a concept</h3>
+              <p class="action-tile-desc">See quantum ideas in motion.</p>
+            </a>
+
+            <a href="./practice.html" class="card action-tile card-interactive">
+              <div class="action-tile-top">
+                <div class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M12 20a8 8 0 1 0-8-8" />
+                    <path d="M12 12l4-4" />
+                    <circle cx="12" cy="12" r="1.5" />
+                  </svg>
+                </div>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+              <div class="micro-label">CHECK YOUR UNDERSTANDING</div>
+              <h3 class="action-tile-title">Take a quick quiz</h3>
+              <p class="action-tile-desc">Practice without the pressure.</p>
+            </a>
+
+            <a href="./lab.html" class="card action-tile card-interactive">
+              <div class="action-tile-top">
+                <div class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M9 3h6M10 3v5l-5.5 9.5A2 2 0 0 0 6.2 20h11.6a2 2 0 0 0 1.7-2.5L14 8V3" />
+                    <path d="M7.5 14h9" />
+                  </svg>
+                </div>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+              <div class="micro-label">HANDS-ON DISCOVERY</div>
+              <h3 class="action-tile-title">Build a circuit</h3>
+              <p class="action-tile-desc">Experiment with gates and qubits.</p>
+            </a>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="auth-modal-root"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/topbar.js"></script>
+  <script src="./js/components/auth-modal.js"></script>
+  <script src="./js/pages/home.js"></script>
+</body>
+</html>

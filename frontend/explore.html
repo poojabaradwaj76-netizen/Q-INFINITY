@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-INFINITY — Explore</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/explore.css" />
+</head>
+<body data-page="explore" data-breadcrumb="Explore">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-container">
+          <section class="page-header">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>CONCEPT ATLAS</div>
+            <h1 class="page-title">Explore the strange.</h1>
+            <p class="page-subtitle">Choose an idea. Turn it around. See it from a new angle.</p>
+          </section>
+
+          <section class="explore-layout">
+            <nav id="explore-concept-list" class="concept-selector-list" aria-label="Quantum concepts"></nav>
+
+            <div class="card explore-stage-card">
+              <div class="explore-visual-panel">
+                <div class="explore-canvas-box">
+                  <svg id="explore-svg" class="explore-svg" viewBox="0 0 280 280" aria-label="Interactive quantum visualization">
+                    <defs>
+                      <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.55" />
+                        <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <circle cx="140" cy="140" r="105" fill="url(#coreGlow)" />
+                    <ellipse id="orbit-ring-1" cx="140" cy="140" rx="98" ry="44" transform="rotate(35 140 140)" class="svg-orbit" />
+                    <ellipse id="orbit-ring-2" cx="140" cy="140" rx="98" ry="44" transform="rotate(-35 140 140)" class="svg-orbit" />
+                    <circle cx="140" cy="140" r="88" class="svg-orbit-subtle" />
+                    <circle cx="140" cy="140" r="24" class="svg-core-ring" />
+                    <text id="explore-core-symbol" x="140" y="146" text-anchor="middle" class="svg-core-text">|ψ⟩</text>
+                    <circle id="particle-a" cx="68" cy="108" r="5" class="svg-particle" />
+                    <circle id="particle-b" cx="212" cy="172" r="5" class="svg-particle" />
+                  </svg>
+                </div>
+                <div id="explore-concept-index" class="micro-label explore-index-label">QUANTUM CONCEPT / 02</div>
+              </div>
+
+              <div class="explore-info-panel">
+                <span id="explore-pill" class="pill-badge">SUPERPOSITION</span>
+                <h2 id="explore-title" class="explore-concept-title">Superposition</h2>
+                <p id="explore-summary" class="explore-concept-summary">
+                  Superposition is a combination of quantum basis states, not a list of answers waiting to be read.
+                </p>
+
+                <div class="explore-control-box">
+                  <div class="explore-control-header">
+                    <span id="explore-slider-label" class="micro-label">EXPLORE THE STATE</span>
+                    <span id="explore-angle-value" class="micro-value">24°</span>
+                  </div>
+                  <input id="explore-slider" type="range" min="0" max="180" value="24" class="range-slider" aria-label="Adjust quantum state angle" />
+                  <div class="explore-readout-row">
+                    <span class="micro-label">STATE VECTOR</span>
+                    <code id="explore-state-vector" class="mono-readout">cos(12°)|0⟩ + sin(12°)|1⟩</code>
+                  </div>
+                </div>
+
+                <div class="explore-section">
+                  <div class="micro-label">WHY IT MATTERS</div>
+                  <p id="explore-why" class="explore-body-text"></p>
+                </div>
+
+                <div class="explore-analogy-box">
+                  <div class="micro-label">ANALOGY</div>
+                  <p id="explore-analogy" class="explore-body-text"></p>
+                </div>
+
+                <div class="explore-actions-row">
+                  <a id="explore-understand-link" href="./understand.html?concept=superposition" class="btn btn-primary-pill btn-sm">Simple · Detailed · Analogy →</a>
+                  <a id="explore-pdf-link" href="./understand.html?concept=superposition&lens=resources" class="btn btn-secondary btn-sm">PDF Notes &amp; Links →</a>
+                  <a id="explore-lesson-link" href="./lesson.html?slug=superposition" class="inline-link">
+                    Explore this in a lesson <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="auth-modal-root"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/topbar.js"></script>
+  <script src="./js/components/auth-modal.js"></script>
+  <script src="./js/pages/explore.js"></script>
+</body>
+</html>

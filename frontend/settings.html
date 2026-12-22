@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-INFINITY — Settings</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/account.css" />
+</head>
+<body data-page="settings" data-breadcrumb="Settings">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-container">
+          <section class="page-header">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>YOUR SPACE · PREFERENCES</div>
+            <h1 class="page-title">Set the universe your way.</h1>
+            <p class="page-subtitle">Manage your learning preferences and account access.</p>
+          </section>
+
+          <section class="settings-layout">
+            <nav class="settings-nav" aria-label="Settings sections">
+              <a href="#sec-learning" class="settings-nav-item active" data-target="sec-learning">Learning</a>
+              <a href="#sec-privacy" class="settings-nav-item" data-target="sec-privacy">Privacy &amp; data</a>
+              <a href="#sec-account" class="settings-nav-item" data-target="sec-account">Account</a>
+            </nav>
+
+            <div class="settings-panels">
+              <div id="sec-learning" class="card settings-card">
+                <div class="micro-label">LEARNING PREFERENCES</div>
+                <h2 class="section-heading">Make it feel right</h2>
+                <p class="section-desc">Choose how concepts are presented during your journey.</p>
+
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <label for="pref-display-name" class="settings-row-title">Display name</label>
+                    <p class="settings-row-desc">Shown on your profile and certificate</p>
+                  </div>
+                  <div class="settings-inline-edit">
+                    <input id="pref-display-name" type="text" class="input-control input-sm" value="Curious learner" />
+                    <button id="save-display-name-btn" type="button" class="btn btn-secondary btn-sm">Save</button>
+                  </div>
+                </div>
+
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <span class="settings-row-title">Appearance theme</span>
+                    <span class="settings-row-desc">Switch between the classic dark-blue theme and crisp light mode</span>
+                  </div>
+                  <div class="settings-inline-edit">
+                    <button id="theme-dark-btn" type="button" class="btn btn-secondary btn-sm">☾ Dark</button>
+                    <button id="theme-light-btn" type="button" class="btn btn-ghost btn-sm">☀ Light</button>
+                  </div>
+                </div>
+
+                <label class="settings-row settings-toggle-row">
+                  <div class="settings-row-info">
+                    <span class="settings-row-title">Reduce motion</span>
+                    <span class="settings-row-desc">Prefer still visuals and fewer transitions</span>
+                  </div>
+                  <input id="pref-reduce-motion" type="checkbox" class="checkbox-control" />
+                </label>
+
+                <label class="settings-row settings-toggle-row">
+                  <div class="settings-row-info">
+                    <span class="settings-row-title">Learning reminders</span>
+                    <span class="settings-row-desc">Requires a connected account and notifications</span>
+                  </div>
+                  <input id="pref-reminders" type="checkbox" class="checkbox-control" />
+                </label>
+              </div>
+
+              <div id="sec-privacy" class="card settings-card">
+                <div class="micro-label">PRIVACY &amp; DATA</div>
+                <h2 class="section-heading">Your information stays yours</h2>
+                <p class="section-desc">
+                  Notes and learning activity are saved locally in this browser and sync securely to MySQL when signed in.
+                </p>
+                <div class="settings-btn-group">
+                  <button id="export-data-btn" type="button" class="btn btn-secondary">
+                    Export learning data →
+                  </button>
+                  <button id="reset-local-btn" type="button" class="btn btn-ghost">
+                    Reset local progress
+                  </button>
+                </div>
+              </div>
+
+              <div id="sec-account" class="card settings-card">
+                <div class="micro-label">ACCOUNT</div>
+                <h2 class="section-heading">Secure sign-in</h2>
+                <p id="settings-account-desc" class="section-desc">
+                  Create an account or sign in with email and password via Firebase Authentication.
+                </p>
+                <div id="settings-signed-out-actions" class="settings-btn-group">
+                  <button id="open-signin-btn" type="button" class="btn btn-secondary">Sign in</button>
+                  <button id="open-signup-btn" type="button" class="btn btn-primary-pill">Create account →</button>
+                </div>
+                <div id="settings-signed-in-actions" class="settings-btn-group hidden">
+                  <span id="settings-user-email" class="pill-badge"></span>
+                  <button id="settings-signout-btn" type="button" class="btn btn-secondary">Sign out</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="auth-modal-root"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/topbar.js"></script>
+  <script src="./js/components/auth-modal.js"></script>
+  <script src="./js/pages/settings.js"></script>
+</body>
+</html>

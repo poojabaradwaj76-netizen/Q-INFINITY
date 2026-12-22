@@ -1,0 +1,43 @@
+{
+  "users": {},
+  "notes": {
+    "local-space-default": []
+  },
+  "progress": {},
+  "quizResults": {},
+  "simulations": [
+    {
+      "id": "sim-1797847025377",
+      "uid": "local-space-default",
+      "qubits": 2,
+      "shots": 1024,
+      "gates": [
+        {
+          "gate": "H",
+          "target": 0
+        },
+        {
+          "gate": "CX",
+          "control": 0,
+          "target": 1
+        }
+      ],
+      "createdAt": "2026-12-21T09:57:05.377Z"
+    }
+  ],
+  "mentorMessages": {
+    "smoke-test-mentor-space": [],
+    "smoke-test-mentor-fast": [],
+    "space-rybf6cx9": [
+      {
+        "id": "msg-1797848280111",
+        "mode": "exam",
+        "question": "Prepare me for my exam on the Bloch sphere: 2-mark, 5-mark structured answer, common mistakes, and memory trick.",
+        "answer": "### **2-Mark Short Answer**\nThe **Bloch sphere** is a 3D unit sphere (radius = 1) used to geometrically represent the pure state of a single qubit. Every point on the surface corresponds to a unique quantum state up to an unobservable global phase:\n\n**|ψ⟩ = cos(θ/2)|0⟩ + e^(iφ) sin(θ/2)|1⟩**\n\nwhere **0 ≤ θ ≤ π** is the polar angle and **0 ≤ φ < 2π** is the azimuthal angle.\n\n---\n\n### **Structured 5–10 Mark Answer**\n\n#### **1. Representation of a Qubit State**\nA general single-qubit state is **|ψ⟩ = α|0⟩ + β|1⟩**, where **|α|² + |β|² = 1**. Ignoring the global phase, it can be parameterized by two real angles **θ** and **φ**:\n- **|ψ⟩ = cos(θ/2)|0⟩ + e^(iφ) sin(θ/2)|1⟩**\n- Its Cartesian coordinates **(x, y, z)** on the unit sphere are:\n  - **x = sin(θ) cos(φ)**\n  - **y = sin(θ) sin(φ)**\n  - **z = cos(θ)**\n\n#### **2. Cardinal States on the Axes**\n- **Z-axis (Computational basis):**\n  - North Pole **(0, 0, 1)**: **|0⟩** *(θ = 0)*\n  - South Pole **(0, 0, −1)**: **|1⟩** *(θ = π)*\n- **X-axis (Hadamard / Diagonal basis):**\n  - **+X (1, 0, 0)**: **|+⟩ = (|0⟩ + |1⟩)/√2** *(θ = π/2, φ = 0)*\n  - **−X (−1, 0, 0)**: **|−⟩ = (|0⟩ − |1⟩)/√2** *(θ = π/2, φ = π)*\n- **Y-axis (Circular basis):**\n  - **+Y (0, 1, 0)**: **|+i⟩ = (|0⟩ + i|1⟩)/√2** *(θ = π/2, φ = π/2)*\n  - **−Y (0, −1, 0)**: **|−i⟩ = (|0⟩ − i|1⟩)/√2** *(θ = π/2, φ = 3π/2)*\n\n#### **3. ASCII Diagram of the Bloch Sphere**\n```text\n              |0⟩ (+z)\n               |\n               |   /|−⟩ (−x)\n          .----|----.\n        .'     |  /  '.\n |−i⟩  /       | /     \\  |+i⟩ (+y)\n (—y) |--------+--------|\n       \\      /|       /\n        '.  /  |     .'\n          '----|----'\n         |+⟩   |\n        (+x)  |1⟩ (−z)\n```\n\n#### **4. Key Properties**\n- **Pure vs. Mixed States:** Points on the **surface** (r = 1) represent pure states; points **inside** the sphere (r < 1) represent mixed states; the **center** (0, 0, 0) is the maximally mixed state.\n- **Orthogonal States are Antipodal:** Two orthogonal states (like **|0⟩** and **|1⟩**, or **|+⟩** and **|−⟩**) sit **180° apart** (diametrically opposite), *not* 90° apart.\n- **Single-Qubit Gates as Rotations:** Unitary single-qubit gates act as rigid rotations of the Bloch vector (e.g., **X**, **Y**, **Z** gates rotate by **π** around their respective axes; **H** rotates by **π** around the axis halfway between X and Z).\n- **Global Phase Invariance:** Multiplying a state by **e^(iγ)** does not change its point on the Bloch sphere.\n\n#### **5. Worked Example**\n**Problem:** Find the Bloch sphere angles (θ, φ) and Cartesian coordinates (x, y, z) for the state **|ψ⟩ = (|0⟩ + |1⟩)/√2**.\n1. Compare with **cos(θ/2)|0⟩ + e^(iφ) sin(θ/2)|1⟩**:\n   - **cos(θ/2) = 1/√2** → **θ/2 = π/4** → **θ = π/2**\n   - **e^(iφ) sin(π/4) = 1/√2** → **e^(iφ) = 1** → **φ = 0**\n2. Compute Cartesian coordinates:\n   - **x = sin(π/2) cos(0) = 1**\n   - **y = sin(π/2) sin(0) = 0**\n   - **z = cos(π/2) = 0**\n3. **Result:** **(x, y, z) = (1, 0, 0)**, which is the **|+⟩** state on the positive X-axis.\n\n---\n\n### **Likely Exam Questions**\n1. Define the Bloch sphere and write the parametric equation of a single-qubit state. *(2 marks)*\n2. Locate the states **|0⟩**, **|1⟩**, **|+⟩**, **|−⟩**, **|+i⟩**, and **|−i⟩** on the Bloch sphere with their (θ, φ) angles. *(5 marks)*\n3. Explain how single-qubit gates (**X, Y, Z, H**) act as rotations on the Bloch sphere, and determine the Bloch coordinates of a given state. *(10 marks)*\n\n---\n\n### **Common Mistakes to Avoid**\n1. **Forgetting the half-angle (θ/2):** Students often write **cos(θ)|0⟩ + e^(iφ) sin(θ)|1⟩**, which wrongly places **|1⟩** at θ = π/2 instead of the South Pole (θ = π).\n2. **Assuming orthogonal states are 90° apart:** In Hilbert space they are 90° apart, *on the Bloch sphere* they are **180° apart** (opposite poles).\n\n---\n\n### **Memory Trick**\n**\"Half-angle θ/2 puts |0⟩ on top, |1⟩ at the bottom, and opposites 180° apart.\"**",
+        "createdAt": "2026-12-21T10:18:00.111Z"
+      }
+    ],
+    "smoke-voice-1797848425527": []
+  },
+  "liveClasses": []
+}

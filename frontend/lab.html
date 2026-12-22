@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-INFINITY — Quantum Lab</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/lab.css" />
+</head>
+<body data-page="lab" data-breadcrumb="Quantum Lab">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-container">
+          <section class="page-header page-header-split">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span>HANDS-ON SIMULATOR · GUIDED STEPS</div>
+              <h1 class="page-title">Make a circuit. See how it works.</h1>
+              <p class="page-subtitle">Follow a step-by-step guided experiment below—or compose your own H, X, Y, Z, S, T, and CX gates and observe the exact amplitudes.</p>
+            </div>
+            <div class="lab-header-actions">
+              <span id="lab-status-pill" class="pill-badge">SIMULATOR READY</span>
+            </div>
+          </section>
+
+          <!-- Step-by-Step Guided Lab Panel -->
+          <section class="card lab-guide-card" aria-label="Step-by-step guided experiments">
+            <div class="lab-guide-top">
+              <div>
+                <div class="micro-label">STEP-BY-STEP GUIDED LAB</div>
+                <h2 class="section-heading">Learn how to build real circuits</h2>
+              </div>
+              <span id="guide-progress-pill" class="pill-badge">STEP 0 OF 0</span>
+            </div>
+
+            <div id="lab-guide-pills" class="lab-guide-pills" role="tablist"></div>
+
+            <div id="lab-guide-content" class="lab-guide-content">
+              <div class="lab-guide-meta">
+                <div>
+                  <div id="guide-title" class="guide-title">Superposition Coin</div>
+                  <p id="guide-goal" class="guide-goal"></p>
+                </div>
+                <div class="lab-guide-actions">
+                  <button id="guide-start-fresh-btn" type="button" class="btn btn-ghost btn-sm">Start fresh</button>
+                  <button id="guide-next-step-btn" type="button" class="btn btn-secondary btn-sm">Do next step →</button>
+                  <button id="guide-load-all-btn" type="button" class="btn btn-primary-pill btn-sm">Load full circuit</button>
+                </div>
+              </div>
+
+              <ol id="guide-steps-list" class="guide-steps-list"></ol>
+            </div>
+          </section>
+
+          <section class="card lab-workspace-card">
+            <div class="lab-workspace-top">
+              <span class="pill-badge"><span class="eyebrow-dot"></span>EDITING LOCALLY</span>
+              <div class="lab-workspace-top-actions">
+                <a id="lab-ask-mentor-btn" href="./mentor.html?mode=lab" class="btn btn-ghost btn-sm">Ask AI Mentor about this circuit →</a>
+                <button id="clear-circuit-btn" type="button" class="btn btn-ghost">↺ Clear circuit</button>
+              </div>
+            </div>
+
+            <div class="lab-grid">
+              <div class="lab-left-col">
+                <div class="lab-subpanel">
+                  <div class="lab-subpanel-head">
+                    <span class="micro-label">QUBITS</span>
+                    <button id="add-qubit-icon-btn" type="button" class="btn-circle-sm" aria-label="Add qubit">+</button>
+                  </div>
+                  <div id="qubit-list" class="qubit-list"></div>
+                  <button id="add-qubit-btn" type="button" class="btn btn-secondary btn-full">+ ADD QUBIT</button>
+                </div>
+
+                <div class="lab-subpanel">
+                  <div class="micro-label">CONFIGURATION</div>
+                  <div class="form-field">
+                    <label for="config-qubits" class="micro-label">QUBITS</label>
+                    <select id="config-qubits" class="input-control">
+                      <option value="1" selected>1 qubit</option>
+                      <option value="2">2 qubits</option>
+                      <option value="3">3 qubits</option>
+                      <option value="4">4 qubits</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="config-shots" class="micro-label">SHOTS</label>
+                    <select id="config-shots" class="input-control">
+                      <option value="256">256</option>
+                      <option value="512">512</option>
+                      <option value="1024" selected>1024</option>
+                      <option value="2048">2048</option>
+                      <option value="4096">4096</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lab-canvas-panel">
+                <div class="lab-canvas-head">
+                  <span class="micro-label">CIRCUIT CANVAS</span>
+                  <span id="gate-count-label" class="micro-label">1 GATES</span>
+                </div>
+
+                <div id="circuit-wires" class="circuit-wires"></div>
+
+                <div class="lab-canvas-footer">
+                  <span id="circuit-summary-label" class="micro-label">1 QUBITS · 1 GATES</span>
+                  <button id="run-circuit-btn" type="button" class="btn btn-secondary">
+                    ⚡ RUN CIRCUIT
+                  </button>
+                </div>
+              </div>
+
+              <div class="lab-toolbox-panel">
+                <div class="micro-label">GATE TOOLBOX</div>
+                <div id="gate-palette" class="gate-palette">
+                  <button type="button" class="gate-btn active" data-gate="H">H</button>
+                  <button type="button" class="gate-btn" data-gate="X">X</button>
+                  <button type="button" class="gate-btn" data-gate="Y">Y</button>
+                  <button type="button" class="gate-btn" data-gate="Z">Z</button>
+                  <button type="button" class="gate-btn" data-gate="S">S</button>
+                  <button type="button" class="gate-btn" data-gate="T">T</button>
+                  <button type="button" class="gate-btn" data-gate="CX">CX</button>
+                </div>
+
+                <div class="gate-inspector">
+                  <span id="selected-gate-badge" class="gate-badge">H</span>
+                  <h3 id="selected-gate-name" class="gate-inspector-title">Hadamard</h3>
+                  <p id="selected-gate-desc" class="gate-inspector-desc">
+                    Hadamard creates equal superposition from a basis state.
+                  </p>
+
+                  <div class="form-field">
+                    <label for="target-qubit-select" class="micro-label">TARGET QUBIT</label>
+                    <select id="target-qubit-select" class="input-control"></select>
+                  </div>
+
+                  <div id="control-qubit-wrap" class="form-field hidden">
+                    <label for="control-qubit-select" class="micro-label">CONTROL QUBIT</label>
+                    <select id="control-qubit-select" class="input-control"></select>
+                  </div>
+
+                  <button id="add-gate-btn" type="button" class="btn btn-secondary btn-full">
+                    Add to q[0] +
+                  </button>
+                </div>
+
+                <p class="lab-toolbox-note">
+                  Click any gate on a wire to remove it. Runs an ideal state-vector simulation sampled over your chosen shots.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card lab-output-card">
+            <div class="lab-output-head">
+              <div>
+                <div class="micro-label">SIMULATION OUTPUT</div>
+                <h2 class="section-heading">Measurement results</h2>
+              </div>
+              <span id="output-shots-pill" class="pill-badge">1024 SHOTS</span>
+            </div>
+
+            <div id="lab-insight-box" class="lab-insight-box">
+              <div class="micro-label">WHAT JUST HAPPENED (PLAIN ENGLISH)</div>
+              <p id="lab-insight-text" class="lab-insight-text">Build a circuit and press Run Circuit to see what the gates did to your qubits.</p>
+            </div>
+
+            <div id="measurement-bars" class="measurement-bars"></div>
+
+            <details class="statevector-details" open>
+              <summary>View state vector before measurement</summary>
+              <div id="statevector-output" class="statevector-output"></div>
+            </details>
+          </section>
+
+          <section class="card lab-info-footer">
+            <div class="icon-box" aria-hidden="true">⚗</div>
+            <div>
+              <div class="lab-info-title">Quantum state-vector simulator</div>
+              <p class="lab-info-desc">
+                Ideal quantum gates, amplitude probabilities, and repeated measurement shots run on Q-INFINITY quantum-service.
+              </p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="auth-modal-root"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/topbar.js"></script>
+  <script src="./js/components/auth-modal.js"></script>
+  <script src="./js/pages/lab.js"></script>
+</body>
+</html>

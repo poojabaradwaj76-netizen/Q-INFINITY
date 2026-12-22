@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-INFINITY — Practice</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/practice.css" />
+</head>
+<body data-page="practice" data-breadcrumb="Practice">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-container">
+          <section class="page-header page-header-split">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span>PRACTICE · BEGINNER · MODERATE · ADVANCED</div>
+              <h1 class="page-title">Think it through. Learn by doing.</h1>
+              <p class="page-subtitle">Test your intuition with quizzes and hands-on circuit drills across three difficulty levels.</p>
+            </div>
+            <a href="./pdf-notes.html" class="btn btn-secondary btn-sm">Module PDFs →</a>
+          </section>
+
+          <div class="level-switcher">
+            <span class="micro-label">CHOOSE A LEVEL</span>
+            <div class="level-pills" role="group" aria-label="Quiz difficulty">
+              <button type="button" class="level-pill active" data-level="beginner">Beginner</button>
+              <button type="button" class="level-pill" data-level="moderate">Moderate</button>
+              <button type="button" class="level-pill" data-level="advanced">Advanced</button>
+            </div>
+            <span id="level-summary-tag" class="mono-readout">6 CONCEPTS</span>
+          </div>
+
+          <section id="quiz-card" class="card quiz-card">
+            <div class="quiz-card-top">
+              <span id="quiz-progress-label" class="micro-label">BEGINNER · QUESTION 1 OF 6</span>
+              <span id="quiz-score-label" class="micro-label">SCORE 0</span>
+            </div>
+            <div class="progress-track">
+              <div id="quiz-progress-fill" class="progress-fill" style="width: 17%;"></div>
+            </div>
+
+            <div id="quiz-question-stage">
+              <div class="quiz-topic-row">
+                <span id="quiz-topic-pill" class="pill-badge">FOUNDATIONS</span>
+                <button id="quiz-hint-btn" type="button" class="inline-link-btn">Show hint</button>
+              </div>
+              <p id="quiz-hint-box" class="quiz-hint-box hidden"></p>
+
+              <h2 id="quiz-question-text" class="quiz-question-text">Loading question...</h2>
+
+              <div id="quiz-options" class="quiz-options"></div>
+
+              <div id="quiz-feedback" class="quiz-feedback hidden">
+                <div id="quiz-feedback-title" class="quiz-feedback-title"></div>
+                <p id="quiz-feedback-body" class="quiz-feedback-body"></p>
+                <button id="quiz-next-btn" type="button" class="btn btn-primary-pill">Next question →</button>
+              </div>
+            </div>
+
+            <div id="quiz-result-stage" class="quiz-result-stage hidden">
+              <span class="pill-badge">QUIZ COMPLETE</span>
+              <h2 id="quiz-final-heading" class="section-heading">Nice work!</h2>
+              <p id="quiz-final-summary" class="section-desc"></p>
+              <div class="quiz-result-actions">
+                <button id="quiz-retry-btn" type="button" class="btn btn-primary-pill">Try again</button>
+                <button id="quiz-next-level-btn" type="button" class="btn btn-secondary">Try next level →</button>
+                <a href="./progress.html" class="btn btn-ghost">View progress</a>
+              </div>
+            </div>
+
+            <div class="quiz-footer-note">
+              ONE QUESTION AT A TIME · YOUR ANSWERS ARE SAVED TO YOUR PROGRESS
+            </div>
+          </section>
+
+          <!-- Hands-On Moderate & Guided Circuit Practice Drills -->
+          <section class="practice-drills-section" aria-label="Guided Circuit Practice Drills">
+            <div class="practice-section-head">
+              <div>
+                <div class="micro-label">HANDS-ON LAB DRILLS</div>
+                <h2 class="section-heading">Practice circuits directly in Quantum Lab</h2>
+                <p class="section-desc">Each drill matches your selected level. Click a challenge to preload its starting circuit in the simulator and verify the output.</p>
+              </div>
+            </div>
+            <div id="practice-drills-grid" class="practice-drills-grid"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="auth-modal-root"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/topbar.js"></script>
+  <script src="./js/components/auth-modal.js"></script>
+  <script src="./js/pages/practice.js"></script>
+</body>
+</html>

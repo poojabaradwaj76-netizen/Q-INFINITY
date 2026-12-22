@@ -1,0 +1,152 @@
+.progress-banner-card {
+  background: var(--grad-banner);
+  border-color: rgba(96, 165, 250, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 28px;
+}
+
+.progress-big-pct {
+  font-size: 38px;
+  font-weight: 700;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-caption {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.progress-ring-wrap {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(147, 197, 253, 0.18);
+  stroke-width: 5;
+}
+
+.ring-fg {
+  fill: none;
+  stroke: var(--accent-bright);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 201;
+  stroke-dashoffset: 180;
+  transition: stroke-dashoffset 400ms ease;
+}
+
+.ring-icon {
+  position: absolute;
+  font-size: 18px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.metric-tile {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.metric-value {
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-split-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px;
+}
+
+.progress-lesson-list,
+.progress-activity-list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-lesson-item,
+.progress-activity-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(7, 19, 41, 0.72);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.achievement-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.achievement-card.earned {
+  border-color: rgba(96, 165, 250, 0.45);
+  background: linear-gradient(180deg, rgba(20, 52, 108, 0.65), rgba(10, 24, 52, 0.78));
+}
+
+.achievement-title {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.achievement-desc {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.certificate-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.certificate-info {
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .progress-split-grid,
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-INFINITY — Progress</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/progress.css" />
+</head>
+<body data-page="progress" data-breadcrumb="Progress">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-container">
+          <section class="page-header">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>YOUR LEARNING SIGNALS</div>
+            <h1 class="page-title">Progress, made visible.</h1>
+            <p class="page-subtitle">A record of what you have actually completed.</p>
+          </section>
+
+          <section class="card progress-banner-card">
+            <div>
+              <div class="micro-label">COURSE COMPLETION</div>
+              <div id="progress-percent" class="progress-big-pct">10%</div>
+              <p id="progress-caption" class="progress-caption">1 of 10 lessons marked complete</p>
+            </div>
+            <div class="progress-ring-wrap" aria-hidden="true">
+              <svg viewBox="0 0 80 80" class="progress-ring-svg">
+                <circle cx="40" cy="40" r="32" class="ring-bg" />
+                <circle id="progress-ring-circle" cx="40" cy="40" r="32" class="ring-fg" />
+              </svg>
+              <span class="ring-icon">📖</span>
+            </div>
+          </section>
+
+          <section class="metrics-grid" aria-label="Learning metrics">
+            <div class="card metric-tile">
+              <div class="micro-label">COMPLETED LESSONS</div>
+              <div id="metric-lessons" class="metric-value">1/10</div>
+            </div>
+            <div class="card metric-tile">
+              <div class="micro-label">QUIZ ATTEMPTS</div>
+              <div id="metric-quizzes" class="metric-value">0</div>
+            </div>
+            <div class="card metric-tile">
+              <div class="micro-label">AVERAGE QUIZ SCORE</div>
+              <div id="metric-quiz-avg" class="metric-value">0%</div>
+            </div>
+            <div class="card metric-tile">
+              <div class="micro-label">NOTES CAPTURED</div>
+              <div id="metric-notes" class="metric-value">0</div>
+            </div>
+            <div class="card metric-tile">
+              <div class="micro-label">SIMULATIONS</div>
+              <div id="metric-simulations" class="metric-value">0</div>
+            </div>
+            <div class="card metric-tile">
+              <div class="micro-label">MENTOR ANSWERS</div>
+              <div id="metric-mentor" class="metric-value">0</div>
+            </div>
+            <div class="card metric-tile">
+              <div class="micro-label">CORRECTED MISTAKES</div>
+              <div id="metric-mistakes" class="metric-value">0</div>
+            </div>
+            <div class="card metric-tile">
+              <div class="micro-label">STUDY TIME</div>
+              <div id="metric-study-time" class="metric-value">0 min</div>
+            </div>
+          </section>
+
+          <section class="progress-split-grid">
+            <div class="card progress-course-card">
+              <div class="micro-label">YOUR COURSE</div>
+              <h2 class="section-heading">Quantum computing</h2>
+              <ul id="progress-lesson-list" class="progress-lesson-list"></ul>
+            </div>
+
+            <div class="card progress-activity-card">
+              <div class="micro-label">RECENT ACTIVITY</div>
+              <h2 class="section-heading">Your learning trail</h2>
+              <ul id="progress-activity-list" class="progress-activity-list"></ul>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="auth-modal-root"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/topbar.js"></script>
+  <script src="./js/components/auth-modal.js"></script>
+  <script src="./js/pages/progress.js"></script>
+</body>
+</html>

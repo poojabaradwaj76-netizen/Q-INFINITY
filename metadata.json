@@ -1,0 +1,6 @@
+{
+  "name": "Q-INFINITY",
+  "description": "Q-INFINITY – Quantum Learning Platform with interactive circuit simulator, concept explorer, notes, quizzes, and progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

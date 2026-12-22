@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-INFINITY — Learn</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/learn.css" />
+</head>
+<body data-page="learn" data-breadcrumb="Learn">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-container">
+          <section class="page-header">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>YOUR LEARNING PATH</div>
+            <h1 class="page-title">Learn the quantum way.</h1>
+            <p class="page-subtitle">Ten short lessons. A foundation you can build on.</p>
+          </section>
+
+          <section class="card learn-summary-card">
+            <div class="learn-summary-left">
+              <div class="micro-label">QUANTUM COMPUTING · BEGINNER PATH</div>
+              <div class="learn-progress-stat">
+                <span id="learn-completed-num" class="stat-big">1</span>
+                <span id="learn-total-label" class="stat-sub">of 10 lessons complete</span>
+              </div>
+              <div class="progress-track">
+                <div id="learn-progress-fill" class="progress-fill" style="width: 10%;"></div>
+              </div>
+            </div>
+            <div class="learn-summary-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v18H4.5A2.5 2.5 0 0 1 2 18.5v-13Z" />
+                <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v18h7.5a2.5 2.5 0 0 0 2.5-2.5v-13Z" />
+              </svg>
+            </div>
+          </section>
+
+          <section id="lessons-list" class="lessons-list" aria-label="Quantum computing lessons"></section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="auth-modal-root"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/topbar.js"></script>
+  <script src="./js/components/auth-modal.js"></script>
+  <script src="./js/pages/learn.js"></script>
+</body>
+</html>

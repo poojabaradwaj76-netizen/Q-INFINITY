@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Q-INFINITY — Lesson</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/learn.css" />
+</head>
+<body data-page="learn" data-breadcrumb="Learn / Lesson">
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation"></aside>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="main-content">
+        <div class="page-container lesson-detail-container">
+          <div class="lesson-top-nav">
+            <a href="./learn.html" class="btn btn-ghost">← Back to learning path</a>
+            <span id="lesson-status-pill" class="pill-badge">IN PROGRESS</span>
+          </div>
+
+          <article class="card lesson-article">
+            <div class="lesson-article-header">
+              <div id="lesson-meta" class="micro-label">FOUNDATIONS · 6 MIN</div>
+              <h1 id="lesson-title" class="page-title">Loading lesson...</h1>
+              <p id="lesson-summary" class="page-subtitle"></p>
+            </div>
+
+            <!-- Linked YouTube Video Lesson + Audio Explanation -->
+            <section class="lesson-media-grid" aria-label="Video and Audio Lesson">
+              <div class="media-panel">
+                <div class="media-panel-header">
+                  <span class="micro-label">VIDEO LESSON</span>
+                  <a id="lesson-youtube-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="inline-link">
+                    Watch on YouTube ↗
+                  </a>
+                </div>
+                <div class="video-frame-wrap">
+                  <iframe
+                    id="lesson-youtube-iframe"
+                    title="Quantum Computing Video Lesson"
+                    src="about:blank"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+                <div id="lesson-youtube-meta" class="media-caption"></div>
+              </div>
+
+              <div class="media-panel audio-panel">
+                <div class="media-panel-header">
+                  <span class="micro-label">SIMPLE ENGLISH AUDIO GUIDE</span>
+                  <span id="audio-status" class="mono-readout">READY</span>
+                </div>
+
+                <div id="audio-steps-list" class="audio-steps-list" role="tablist" aria-label="Audio explanation steps"></div>
+
+                <div class="audio-live-box">
+                  <div class="audio-live-header">
+                    <span id="audio-active-step-title" class="micro-label">1. THE BIG IDEA</span>
+                    <div class="audio-wave audio-wave-compact" id="audio-wave" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <p id="audio-live-text" class="audio-live-text">Press Listen to hear a step-by-step explanation in plain, everyday English.</p>
+                </div>
+
+                <div class="progress-track">
+                  <div id="audio-progress-fill" class="progress-fill" style="width: 0%"></div>
+                </div>
+
+                <div class="audio-controls">
+                  <button id="audio-prev-btn" type="button" class="btn btn-secondary btn-sm" title="Previous explanation step">
+                    ← Prev
+                  </button>
+                  <button id="audio-play-btn" type="button" class="btn btn-primary-pill btn-sm">
+                    ▶ Listen
+                  </button>
+                  <button id="audio-next-btn" type="button" class="btn btn-secondary btn-sm" title="Next explanation step">
+                    Next →
+                  </button>
+                  <button id="audio-restart-btn" type="button" class="btn btn-ghost btn-sm" title="Restart from step 1">
+                    ↺
+                  </button>
+                  <label class="audio-speed-label">
+                    <span class="micro-label">PACE</span>
+                    <select id="audio-rate-select" class="input-control audio-rate-select" aria-label="Audio explanation pace">
+                      <option value="0.85">0.85x</option>
+                      <option value="0.95" selected>Calm</option>
+                      <option value="1.15">1.15x</option>
+                    </select>
+                  </label>
+                </div>
+
+                <details class="audio-transcript-details">
+                  <summary class="inline-link-btn">Read full simple-English script</summary>
+                  <div id="audio-transcript" class="audio-transcript-text"></div>
+                </details>
+              </div>
+            </section>
+
+            <!-- Topic Explanation -->
+            <section aria-label="Topic Explanation">
+              <div class="micro-label" style="margin-bottom: 6px;">TOPIC EXPLANATION</div>
+              <div id="lesson-body" class="lesson-body"></div>
+            </section>
+
+            <div class="lesson-key-takeaway" id="lesson-takeaway-box">
+              <div class="micro-label">KEY IDEA</div>
+              <p id="lesson-takeaway"></p>
+            </div>
+
+            <!-- Visual Concept Diagram + Flowchart + Circuit Diagram -->
+            <section class="visual-stack" aria-label="Diagrams, Flowchart, and Quantum Circuit">
+              <div class="visual-card">
+                <div class="visual-card-header">
+                  <span class="micro-label">CONCEPT DIAGRAM</span>
+                  <span class="mono-readout" id="diagram-type-label">VISUAL MODEL</span>
+                </div>
+                <div id="lesson-diagram-stage" class="diagram-stage"></div>
+                <p id="lesson-diagram-caption" class="media-caption"></p>
+              </div>
+
+              <div class="visual-card">
+                <div class="visual-card-header">
+                  <span class="micro-label">PROCESS FLOWCHART</span>
+                  <span class="mono-readout">STEP-BY-STEP</span>
+                </div>
+                <div id="lesson-flowchart-stage" class="flowchart-stage"></div>
+              </div>
+
+              <div class="visual-card">
+                <div class="visual-card-header">
+                  <div>
+                    <span class="micro-label">QUANTUM CIRCUIT DIAGRAM</span>
+                  </div>
+                  <a id="open-in-lab-btn" href="./lab.html" class="btn btn-secondary btn-sm">
+                    Open in Quantum Lab →
+                  </a>
+                </div>
+                <div id="lesson-circuit-stage" class="circuit-stage"></div>
+                <p id="lesson-circuit-caption" class="media-caption"></p>
+              </div>
+            </section>
+
+            <div class="lesson-footer-actions">
+              <button id="mark-complete-btn" type="button" class="btn btn-primary-pill">
+                Mark lesson complete ✓
+              </button>
+              <div class="lesson-nav-links">
+                <a id="prev-lesson-btn" href="./learn.html" class="btn btn-secondary">← Previous</a>
+                <a id="next-lesson-btn" href="./learn.html" class="btn btn-secondary">Next lesson →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="auth-modal-root"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/store.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/components/sidebar.js"></script>
+  <script src="./js/components/topbar.js"></script>
+  <script src="./js/components/auth-modal.js"></script>
+  <script src="./js/pages/lesson.js"></script>
+</body>
+</html>
